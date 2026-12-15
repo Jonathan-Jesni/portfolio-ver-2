@@ -72,7 +72,7 @@ export const PROJECTS = [
     title: "Neuro-Genesis Engine",
     subtitle: "Self-Growing Mixture-of-Experts Study",
     description:
-      "Built a Mixture-of-Experts language model that can grow new experts while it trains, then ran about 290 training runs on AMD hardware to test whether growing helps. It didn't reduce forgetting, but replaying just 1% of old data cut it by half.",
+      "Built a Mixture-of-Experts language model that can grow new experts while it trains, then ran about 290 training runs on AMD hardware to test whether growing helps. It didn't reduce forgetting, but mixing old data into just 1% of each batch cut it by half.",
     proofPoints: [
       "Detected 162 of 162 loss-raising data shifts with no false alarms",
       "Tested models from 22M to 124M parameters, including GPT-2",
@@ -86,12 +86,42 @@ export const PROJECTS = [
       { label: "Run Visualizer", href: "https://neuro-genesis-engine.vercel.app/", demo: true },
     ],
     images: [
+      "/assets/Neuro-genesis/growth-run.png",
+      "/assets/Neuro-genesis/replay-budget.png",
+      "/assets/Neuro-genesis/visualizer.png",
       "/assets/Neuro-genesis/title-card.jpg",
     ],
     imageAlts: [
-      "Neuro-Genesis Engine title card - self-expanding Mixture-of-Experts, AMD Developer Hackathon Act II",
+      "One training run growing from 4 to 6 experts",
+      "Forgetting falls by half with 1% replay",
+      "Playback of the first AMD demo run",
+      "Neuro-Genesis Engine title card",
     ],
     metric: "~290 training runs · 162/162 loss-raising shifts detected · 0 false alarms",
+  },
+  {
+    id: "involeaf",
+    title: "InvoLeaf",
+    subtitle: "Efficient Vision Transformer for Plant Disease",
+    description:
+      "Built a lighter vision transformer that identifies tomato leaf diseases from photos. It matches ViT-B/16 at 99.9% accuracy on lab images with 25% fewer parameters. The study also tests blur, colour shift and real field photos, where the lighter model gives up some robustness.",
+    tech: "PyTorch, Vision Transformers, Involution, ROCm",
+    tags: ["Computer Vision", "Deep Learning", "Efficient AI"],
+    github: "https://github.com/Jonathan-Jesni/InvoLeaf",
+    links: [
+      { label: "View Source", href: "https://github.com/Jonathan-Jesni/InvoLeaf" },
+    ],
+    images: [
+      "/assets/InvoLeaf/cover.jpg",
+      "/assets/InvoLeaf/robustness.png",
+      "/assets/InvoLeaf/kernel-maps.jpg",
+    ],
+    imageAlts: [
+      "InvoLeaf summary with three diseased tomato leaves",
+      "Accuracy of InvoLeaf and ViT-B/16 on lab, altered and field photos",
+      "How much each layer blends in the area around each spot on a leaf",
+    ],
+    metric: "99.9% lab accuracy · 25% fewer parameters · 23% fewer MACs",
   },
   {
     id: "synthrescue",
@@ -131,6 +161,31 @@ export const PROJECTS = [
     metric: "96.7% precision · ~74% recall · 6,115-image dataset",
   },
   {
+    id: "t-24",
+    title: "T-24",
+    subtitle: "Vulnerability Triage with Code-Level Proof",
+    description:
+      "Checks whether a Python product can actually reach a newly reported vulnerability. An LLM only reads the advisory. A rule-based engine traces the code and decides, citing the exact file and line. It also drafts the 24-hour and 72-hour reports required by the EU Cyber Resilience Act.",
+    tech: "Python, AST Call Graphs, OpenVEX, LLM Extraction, IBM Bob 2.0",
+    tags: ["Security", "Static Analysis", "Guardrails"],
+    github: "https://github.com/Jonathan-Jesni/T-24",
+    links: [
+      { label: "View Source", href: "https://github.com/Jonathan-Jesni/T-24" },
+      { label: "Live Demo", href: "https://t-24.vercel.app/dossier/", demo: true },
+    ],
+    images: [
+      "/assets/T-24/cover.png",
+      "/assets/T-24/evidence-path.png",
+      "/assets/T-24/after-fix.png",
+    ],
+    imageAlts: [
+      "T-24 cover with the reporting deadline clock",
+      "Evidence path showing how the product reaches a PyYAML vulnerability",
+      "Rescan after the fix, with the PyYAML finding marked fixed",
+    ],
+    metric: "Verdicts cite file and line · 166 tests · drafts for human review",
+  },
+  {
     id: "ludex",
     title: "Ludex",
     subtitle: "Hybrid Game Recommendation System",
@@ -142,7 +197,7 @@ export const PROJECTS = [
     links: [
       { label: "View Source", href: "https://github.com/Jonathan-Jesni/LudexSite" },
       { label: "Backend", href: "https://github.com/Jonathan-Jesni/Ludex" },
-      { label: "Live Demo", href: "https://ludexsite.onrender.com/", demo: true },
+      { label: "Live Demo (slow to start)", href: "https://ludexsite.onrender.com/", demo: true },
     ],
     images: [
       "/assets/Ludex/ludex-dashboard.png",

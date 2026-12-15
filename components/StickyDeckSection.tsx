@@ -27,8 +27,10 @@ const CARD_HUES: Record<string, string> = {
   recoup:           "158, 42%, 50%",  /* green (01) */
   bandwidth:        "209, 34%, 64%",  /* blue  (02) */
   "neuro-genesis":  "188, 45%, 52%",  /* cyan  (03) */
-  synthrescue:      "44, 60%, 56%",   /* gold  (04) */
-  ludex:            "214, 30%, 62%",  /* blue  (05) */
+  involeaf:         "96, 32%, 58%",   /* leaf  (04) */
+  synthrescue:      "44, 60%, 56%",   /* gold  (05) */
+  "t-24":           "222, 50%, 68%",  /* indigo (06) */
+  ludex:            "214, 30%, 62%",  /* blue  (07) */
 };
 
 const N = FEATURED_PROJECTS.length;
