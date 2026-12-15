@@ -143,6 +143,7 @@ export default function Home() {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const navigationActiveRef = useRef(false);
   const motionFailedRef = useRef(false);
+  const initialHashHandledRef = useRef(false);
   const desktopScrub = environment?.desktopScrub ?? false;
 
   const failOpen = useCallback(() => {
@@ -165,6 +166,49 @@ export default function Home() {
     } catch {
       // The CSS failure contract still exposes the complete natural-flow page.
     }
+  }, []);
+
+  /* Deep links (/#contact): the browser's own anchor jump is cut short by
+     the preloader's scroll lock, and the page then nearly doubles in height
+     when the runways activate, so wherever it stopped is wrong. Land on the
+     activated geometry, then hold the target for a moment: sections above
+     it can still grow a frame or two later. Any visitor input releases the
+     hold. `force` because Lenis may still be stopped here. */
+  const landOnInitialHash = useCallback(() => {
+    if (initialHashHandledRef.current) return;
+    initialHashHandledRef.current = true;
+
+    const id = window.location.hash.slice(1);
+    if (!CHAPTER_TARGETS.some((target) => target === id)) return;
+
+    let landedY: number | null = null;
+    const land = () => {
+      const y = getScrollTargetY(id, "landing");
+      if (y == null || y === landedY) return;
+      landedY = y;
+      const lenis = getLenis();
+      lenis?.resize();
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo({ top: y, behavior: "instant" });
+    };
+    land();
+
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      refreshScrollTargets(CHAPTER_TARGETS);
+      land();
+    });
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    const release = () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      inputs.forEach((type) => window.removeEventListener(type, release, true));
+    };
+    const timer = window.setTimeout(release, 1_000);
+    inputs.forEach((type) =>
+      window.addEventListener(type, release, { capture: true, passive: true }),
+    );
+    observer.observe(document.body);
   }, []);
 
   useEffect(() => {
@@ -264,13 +308,17 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (!environment || !preloaderDone || motionFailedRef.current) return;
+    if (!environment || !preloaderDone) return;
 
     let firstFrame = 0;
 
     try {
       firstFrame = requestAnimationFrame(() => {
-        if (motionFailedRef.current) return;
+        if (motionFailedRef.current) {
+          refreshScrollTargets(CHAPTER_TARGETS);
+          landOnInitialHash();
+          return;
+        }
         document.documentElement.dataset.motionReady = "true";
         /* Force the named runway styles to resolve before either Lenis or
            ScrollTrigger snapshots the new document height. */
@@ -278,6 +326,7 @@ export default function Home() {
         getLenis()?.resize();
         ScrollTrigger.refresh();
         refreshScrollTargets(CHAPTER_TARGETS);
+        landOnInitialHash();
       });
     } catch {
       failOpen();
@@ -286,7 +335,7 @@ export default function Home() {
     return () => {
       cancelAnimationFrame(firstFrame);
     };
-  }, [environment, failOpen, preloaderDone]);
+  }, [environment, failOpen, landOnInitialHash, preloaderDone]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
