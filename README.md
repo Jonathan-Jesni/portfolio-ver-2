@@ -93,8 +93,15 @@ Deploys as a standard Next.js app on [Vercel](https://vercel.com/new). Set
 `NEXT_PUBLIC_SITE_URL` in the project's environment variables so canonical/OG/sitemap URLs
 resolve to your domain.
 
-## License
+## Using This Portfolio
 
-© 2026 Jonathan Jesni. All rights reserved. You're welcome to read the code and learn from it, but
-this isn't a template: please don't republish the site, its design or its content as your own
-without written permission. See [LICENSE](LICENSE).
+You're welcome to use this code and design for your own site.
+
+**Required:** replace all of my personal content with yours before you publish: name, resume, contact
+details, projects, images and branding. Delete my files from your repo too, and keep the
+[LICENSE](LICENSE) file in it.
+
+**Optional, but I'd love it:** star ⭐ this repo, fork it, or credit me on your site with a link, for
+example `Based on [Jonathan Jesni's portfolio](https://github.com/Jonathan-Jesni/portfolio-ver-2)`.
+
+Please don't resell it or distribute it as a template. Full terms are in the [LICENSE](LICENSE).
