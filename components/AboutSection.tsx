@@ -19,13 +19,13 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const BIO_PARAGRAPHS = [
   <>
     I&apos;m a final-year Computer Science student at IIIT Pune who builds real tools, not just
-    coursework. My focus areas are <strong>AI/ML</strong>, <strong>computer vision</strong>, and{" "}
-    <strong>systems design</strong>, and I gravitate toward projects that solve practical, tangible
+    coursework. My focus areas are <strong>LLM agents</strong>, <strong>deep learning</strong>, and{" "}
+    <strong>computer vision</strong>, and I gravitate toward projects that solve practical
     problems.
   </>,
   <>
-    Whether it&apos;s training a dual-stacked U-Net for medical image segmentation, generating
-    synthetic disaster scene data in Blender, or engineering a deterministic document converter, I focus
+    Recently I&apos;ve built a payment recovery agent, run about 290 language model training runs,
+    and matched a standard vision transformer&apos;s lab accuracy with 25% fewer parameters. I focus
     on software that <strong>works in the real world</strong>.
   </>,
   <>

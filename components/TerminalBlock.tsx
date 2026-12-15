@@ -30,9 +30,9 @@ function JsonOutput() {
         '\n'}
       {'    '}<span className="term-str">&quot;AI/ML&quot;</span><G>{','}</G>{
         '\n'}
-      {'    '}<span className="term-str">&quot;Computer Vision&quot;</span><G>{','}</G>{
+      {'    '}<span className="term-str">&quot;LLM Agents&quot;</span><G>{','}</G>{
         '\n'}
-      {'    '}<span className="term-str">&quot;Systems&quot;</span>{
+      {'    '}<span className="term-str">&quot;Computer Vision&quot;</span>{
         '\n'}
       {'  '}<G>{'],'}</G>{
         '\n'}
