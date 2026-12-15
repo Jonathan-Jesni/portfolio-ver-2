@@ -73,7 +73,7 @@ export const PROJECTS = [
     github: "https://github.com/Jonathan-Jesni/BandWidth",
     links: [
       { label: "View Source", href: "https://github.com/Jonathan-Jesni/BandWidth" },
-      { label: "Live Demo", href: "http://34.47.213.229:5000/", demo: true },
+      { label: "Live Demo", href: "https://band-width.vercel.app/", demo: true },
     ],
     images: [
       "/assets/Bandwidth/cover.svg",
