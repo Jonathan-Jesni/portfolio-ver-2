@@ -255,7 +255,7 @@ export default function ContactSection({ animate = true }: ContactSectionProps) 
             </a>
 
             <a
-              href="/assets/Jonathan_Resume.pdf"
+              href="/assets/Jonathan_Jesni_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="contact-link"

@@ -593,7 +593,7 @@ export default function HeroSection({
                     <HoverScrambleText text="Connect on LinkedIn" />
                   </a>
                   <a
-                    href="/assets/Jonathan_Resume.pdf"
+                    href="/assets/Jonathan_Jesni_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-outline"

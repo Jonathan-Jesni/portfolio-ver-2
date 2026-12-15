@@ -588,7 +588,7 @@ export default function Home() {
           </ul>
 
           <a
-            href="/assets/Jonathan_Resume.pdf"
+            href="/assets/Jonathan_Jesni_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-resume"
@@ -650,7 +650,7 @@ export default function Home() {
         ))}
 
         <a
-          href="/assets/Jonathan_Resume.pdf"
+          href="/assets/Jonathan_Jesni_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setIsMenuOpen(false)}
