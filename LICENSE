@@ -1,15 +1,12 @@
 Copyright (c) 2026 Jonathan Jesni
 
 You may use, change and publish this site's code and design for your own
-website, as long as you:
+website, as long as you replace all of my personal content with your own before
+you publish. That includes my name, resume, contact details, project write-ups,
+project images and branding. Remove my files from your copy of the code too,
+not just from the live site.
 
-1. Replace all of my personal content with your own before you publish. That
-   includes my name, resume, contact details, project write-ups, project
-   images and branding. Remove my files from your copy of the code too, not
-   just from the live site.
-2. Keep this file in your copy of the code.
-
-I'd love it if you also did any of these, but they're optional:
+I'd love it if you also did any of these, but they're all optional:
 
 - Star the repo: https://github.com/Jonathan-Jesni/portfolio-ver-2
 - Fork it instead of uploading a separate copy.
@@ -20,7 +17,7 @@ resell this code or design, or distribute it as a template, without written
 permission. To ask, use the contact section at https://www.jonathanjesni.com
 
 All other rights are reserved. This permission ends if you don't follow the
-conditions above.
+terms above.
 
 This license covers only Jonathan Jesni's own work. Third-party and
 collaborators' material in this repository, including libraries, fonts, 3D

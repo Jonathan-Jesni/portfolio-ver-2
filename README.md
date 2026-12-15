@@ -98,8 +98,7 @@ resolve to your domain.
 You're welcome to use this code and design for your own site.
 
 **Required:** replace all of my personal content with yours before you publish: name, resume, contact
-details, projects, images and branding. Delete my files from your repo too, and keep the
-[LICENSE](LICENSE) file in it.
+details, projects, images and branding. Delete my files from your repo too.
 
 **Optional, but I'd love it:** star ⭐ this repo, fork it, or credit me on your site with a link, for
 example `Based on [Jonathan Jesni's portfolio](https://github.com/Jonathan-Jesni/portfolio-ver-2)`.
