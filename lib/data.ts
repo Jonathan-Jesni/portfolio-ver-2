@@ -2,13 +2,13 @@ export const PROJECTS = [
   {
     id: "neuro-genesis",
     title: "Neuro-Genesis Engine",
-    subtitle: "Self-Modifying Mixture-of-Experts",
+    subtitle: "Self-Growing Mixture-of-Experts Study",
     description:
-      "Built a self-modifying Mixture-of-Experts system that detects training plateaus, asks a local Gemma model to generate new PyTorch expert modules, and hot-swaps validated code into the live network. An AST screen, sandboxed execution, smoke tests, and automatic rollback protect the training run while the model expands from four to eleven experts on AMD ROCm hardware.",
+      "Built a Mixture-of-Experts language model that can grow new experts while it trains, then ran about 290 training runs on AMD hardware to test whether growing helps. It didn't reduce forgetting, but replaying just 1% of old data cut it by half.",
     proofPoints: [
-      "Detected loss plateaus and expanded from 4 to 11 experts",
-      "Generated new PyTorch modules with local Gemma-2-2b-it",
-      "Validated code through AST screening, sandboxing, and rollback",
+      "Detected 162 of 162 loss-raising data shifts with no false alarms",
+      "Tested models from 22M to 124M parameters, including GPT-2",
+      "Hot-swapped LLM-written PyTorch modules into live training",
     ],
     tech: "PyTorch, ROCm, Gemma-2-2b-it, Mixture-of-Experts, AST Validation",
     tags: ["Agentic AI", "Mixture-of-Experts", "AMD/ROCm"],
@@ -23,7 +23,7 @@ export const PROJECTS = [
     imageAlts: [
       "Neuro-Genesis Engine title card - self-expanding Mixture-of-Experts, AMD Developer Hackathon Act II",
     ],
-    metric: "300-step self-expanding MoE · 4 → 11 experts · ROCm 7.2",
+    metric: "~290 training runs · 162/162 loss-raising shifts detected · 0 false alarms",
   },
   {
     id: "double-unet",
@@ -60,13 +60,13 @@ export const PROJECTS = [
   {
     id: "bandwidth",
     title: "BandWidth",
-    subtitle: "Autonomous Multi-Agent CI/CD Pipeline",
+    subtitle: "Multi-Agent Code Review System",
     description:
-      "Built a five-agent, cross-model pipeline that autonomously reviews, tests, fixes, and documents GitHub pull requests across six containerized services. A Flask webhook engine routes PR events through sandboxed pytest validation and the GitHub API, while deterministic handoffs keep the workflow recoverable. The system completed more than 30 autonomous review cycles on Google Cloud without dropping an agent handoff.",
+      "Five AI agents review, fix, test and document GitHub pull requests across six containerized services. A Flask server verifies each GitHub webhook and hands the pull request to the agents, which push real fix commits and run pytest in a sandbox.",
     proofPoints: [
       "Orchestrated 5 agents across 6 containerized services",
-      "Executed sandboxed tests and pushed autonomous fix commits",
-      "Completed 30+ review cycles with zero dropped handoffs",
+      "Pushed fixes to 20 of 30 test PRs with planted bugs",
+      "Escalates to a human when the agents get stuck",
     ],
     tech: "Python, Flask, Docker, Google Cloud, GitHub API, GPT-4o, DeepSeek-V4-Pro, Band AI, CI/CD, Agentic AI",
     tags: ["Agentic AI", "Multi-Agent", "CI/CD"],
@@ -91,14 +91,14 @@ export const PROJECTS = [
       "Autonomously generated pull request documentation on GitHub",
       "GitHub PR thread: a BandWidth agent answering a human reviewer's question",
     ],
-    metric: "~2-3 min autonomous review cycle · 30+ autonomous PR cycles, zero dropped handoffs",
+    metric: "20 of 30 test PRs fixed · typically under 1 min to first fix",
   },
   {
     id: "synthrescue",
     title: "SynthRescue",
     subtitle: "Autonomous AI Triage & Synthetic Data Engine",
     description:
-      "Autonomous AI triage and synthetic data engine. Engineered a procedural 3D Blender pipeline to automate bounding-box annotations across occluded disaster scenes. Trained a custom YOLOv8 model on ~6,115 images to achieve 96.7% precision, and deployed a low-latency model inference endpoint (FastAPI REST, Docker, GCP) integrating Gemini AI to translate live drone telemetry into actionable triage reports within ~4.5 seconds.",
+      "Finds disaster survivors in drone images. A Blender pipeline renders and labels 3,000 synthetic scenes, combined with 3,115 public images to train a YOLOv8 detector. A web dashboard uses Gemini to turn detections into triage reports.",
     tech: "PyTorch, YOLOv8, Blender Python API, Next.js, FastAPI, Google Cloud",
     tags: ["Computer Vision", "Synthetic Data", "Deep Learning"],
     github:
@@ -128,14 +128,14 @@ export const PROJECTS = [
       "Normalized confusion matrix",
       "SynthRescue system architecture diagram",
     ],
-    metric: "96.7% precision (held-out synthetic val) · >56% false positive reduction vs baseline YOLOv8 · ~4.5s end-to-end",
+    metric: "96.7% precision · ~74% recall · 6,115-image dataset",
   },
   {
     id: "ludex",
     title: "Ludex",
     subtitle: "Hybrid Game Recommendation System",
     description:
-      "A hybrid recommendation engine combining content-based filtering and collaborative filtering to improve NDCG by ~12-18% over standalone baselines. Integrates diversity-aware re-ranking to increase catalog coverage by ~20% (reducing popularity bias) and handles cold-start user scenarios using metadata-driven fallback logic, evaluated on large-scale Steam interaction data.",
+      "Recommends Steam games by combining content-based and collaborative filtering, then re-ranks the results for variety. Players sign in with Steam to get suggestions based on their own library.",
     tech: "Python, Scikit-learn, Implicit ALS, Steam API",
     tags: ["Machine Learning", "Recommendation Systems", "Python"],
     github: "https://github.com/Jonathan-Jesni/LudexSite",
@@ -149,7 +149,6 @@ export const PROJECTS = [
       "/assets/Ludex/ludex-reccomendations.png",
       "/assets/Ludex/ludex-login.png",
       "/assets/Ludex/Hybrid Scoring Fusion Process.png",
-      "/assets/Ludex/model_performance_comparison.png",
       "/assets/Ludex/steam_played_vs_unplayed.png",
       "/assets/Ludex/System Diagram.jpg",
     ],
@@ -158,11 +157,10 @@ export const PROJECTS = [
       "Ludex personalized game recommendations",
       "Ludex login interface",
       "Hybrid scoring fusion process",
-      "Model performance comparison",
       "Steam played vs unplayed analysis",
       "Ludex system architecture diagram",
     ],
-    metric: "+12-18% NDCG vs standalone CF/CBF baselines (Steam interaction data) · +20% catalog coverage",
+    metric: "Hybrid filtering · diversity re-ranking · Steam sign-in",
   },
 ] as const;
 
@@ -185,7 +183,7 @@ export const BUILDING = [
     status: "Contributing",
     title: "Open Source — Roboflow RF-DETR",
     description:
-      "Contributing to RF-DETR, Roboflow's real-time detection transformer. First patch merged and shipped in v1.9.2 — strict-typing the save_grids module boundary, credited by name in the release notes. Now working through further type-safety issues in the repo.",
+      "Three pull requests merged into RF-DETR, Roboflow's real-time detection library, bringing its config, transforms and save_grids modules under strict type checking. Still actively contributing to open source.",
     tags: ["Python", "Type Safety", "Open Source"],
     steps: ["ISSUE", "PATCH", "REVIEW", "MERGE", "RELEASE"],
   },
