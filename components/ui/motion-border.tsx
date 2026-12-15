@@ -231,6 +231,9 @@ const MotionBorder: React.FC<MotionBorderProps> = ({
             const spacingPixels = 1.0;
             const spacingProgress = spacingPixels / pathLength;
 
+            // Write the SVG transform attribute directly, never gsap.set here:
+            // tweens created inside a useGSAP context are retained until it
+            // reverts, so a per-frame set leaks every one of them.
             // Dot 1 and its trail
             for (let i = 0; i < N; i++) {
               const circle = dot1Refs.current[i];
@@ -238,7 +241,7 @@ const MotionBorder: React.FC<MotionBorderProps> = ({
               const trailProgress = (progress - i * spacingProgress + 1) % 1;
               const index = Math.floor(trailProgress * (pointsCount - 1));
               const p = points[index];
-              if (p) gsap.set(circle, { x: p.x, y: p.y });
+              if (p) circle.setAttribute('transform', `translate(${p.x} ${p.y})`);
             }
 
             // Dot 2 and its trail (50% offset)
@@ -248,7 +251,7 @@ const MotionBorder: React.FC<MotionBorderProps> = ({
               const trailProgress = (progress + 0.5 - i * spacingProgress + 1) % 1;
               const index = Math.floor(trailProgress * (pointsCount - 1));
               const p = points[index];
-              if (p) gsap.set(circle, { x: p.x, y: p.y });
+              if (p) circle.setAttribute('transform', `translate(${p.x} ${p.y})`);
             }
           },
         }
