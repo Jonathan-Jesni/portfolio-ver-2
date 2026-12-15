@@ -236,7 +236,7 @@ test("desktop chapter landings and project rail stay inside the readable viewpor
 
   await keyboardNavigate(page, "#projects");
 
-  const firstProject = page.locator('[data-project-id="neuro-genesis"]');
+  const firstProject = page.locator('[data-project-id="recoup"]');
   await expect(firstProject).toHaveAttribute("aria-hidden", "false");
   await expect(firstProject).toBeVisible();
 
@@ -252,8 +252,8 @@ test("desktop chapter landings and project rail stay inside the readable viewpor
     const topbar = rect(".cs-topbar");
     const progress = rect(".cs-progress");
     const rail = rect(".cs-rail");
-    const visual = rect('[data-project-id="neuro-genesis"] .cs-visual-col');
-    const copy = rect('[data-project-id="neuro-genesis"] .cs-text');
+    const visual = rect('[data-project-id="recoup"] .cs-visual-col');
+    const copy = rect('[data-project-id="recoup"] .cs-text');
     const track = rect(".cs-track");
     const viewport = rect(".cs-viewport");
     const marker = rect(".chapter-marker--projects-landing");
@@ -282,22 +282,22 @@ test("desktop chapter landings and project rail stay inside the readable viewpor
     `Project landing geometry: ${JSON.stringify(projectGeometry)}`,
   ).toBeLessThanOrEqual(projectGeometry.viewportHeight - 20);
 
-  const firstRailButton = page.getByRole("button", { name: "Go to Neuro-Genesis Engine" });
-  const bandwidthRailButton = page.getByRole("button", { name: "Go to BandWidth" });
+  const firstRailButton = page.getByRole("button", { name: "Go to Recoup" });
+  const lastRailButton = page.getByRole("button", { name: "Go to Neuro-Genesis Engine" });
   await firstRailButton.focus();
   await page.keyboard.press("End");
-  await expect(bandwidthRailButton).toBeFocused();
-  await expect(bandwidthRailButton).toHaveAttribute("aria-current", "true");
-  await expect(page.locator('[data-project-id="bandwidth"]')).toHaveAttribute("aria-hidden", "false");
+  await expect(lastRailButton).toBeFocused();
+  await expect(lastRailButton).toHaveAttribute("aria-current", "true");
+  await expect(page.locator('[data-project-id="neuro-genesis"]')).toHaveAttribute("aria-hidden", "false");
 
-  const bandWidthTarget = await page.locator(".cs-track").evaluate((track) => {
+  const lastProjectTarget = await page.locator(".cs-track").evaluate((track) => {
     const bounds = track.getBoundingClientRect();
     const start = bounds.top + window.scrollY;
     const travel = Math.max(1, bounds.height - window.innerHeight);
     return (window.scrollY - start) / travel;
   });
-  expect(bandWidthTarget).toBeGreaterThan(0.78);
-  expect(bandWidthTarget).toBeLessThan(0.93);
+  expect(lastProjectTarget).toBeGreaterThan(0.78);
+  expect(lastProjectTarget).toBeLessThan(0.93);
 });
 
 test("desktop navigation lands on settled Skills, About, and Contact tableaux", async ({ page }, testInfo) => {
@@ -368,7 +368,7 @@ test("touch layouts keep the full story in natural flow and restore menu focus",
   });
   expect(chapterTops).toEqual([...chapterTops].sort((a, b) => a - b));
 
-  for (const id of ["neuro-genesis", "double-unet", "bandwidth"]) {
+  for (const id of ["recoup", "bandwidth", "neuro-genesis"]) {
     const project = page.locator(`[data-project-id="${id}"]`);
     await expect(project).not.toHaveAttribute("aria-hidden", "true");
     await expectExposed(project);
@@ -437,7 +437,7 @@ test("reduced motion preserves every chapter and its signature hero composition"
   await expect(page.locator(".hero-laptop-poster")).toBeVisible();
   await expect(page.locator(".hero-3d-layer canvas")).toHaveCount(0);
 
-  for (const id of ["neuro-genesis", "double-unet", "bandwidth"]) {
+  for (const id of ["recoup", "bandwidth", "neuro-genesis"]) {
     const project = page.locator(`[data-project-id="${id}"]`);
     await expect(project).not.toHaveAttribute("aria-hidden", "true");
     await expectExposed(project);
@@ -462,7 +462,7 @@ test("an enhancement failure exposes complete content without stale sticky or hi
   });
   await expect(page.locator("html")).toHaveAttribute("data-motion-ready", "failed");
 
-  for (const id of ["neuro-genesis", "double-unet", "bandwidth"]) {
+  for (const id of ["recoup", "bandwidth", "neuro-genesis"]) {
     const project = page.locator(`[data-project-id="${id}"]`);
     await expect(project).not.toHaveAttribute("aria-hidden", "true");
     await expectExposed(project);

@@ -24,9 +24,9 @@ const INLINE_TILES = 3;
 
 /* ─── Accent hues per project ─────────────────────────────────────── */
 const CARD_HUES: Record<string, string> = {
-  "neuro-genesis":  "188, 45%, 52%",  /* cyan  (01) */
-  "double-unet":    "38, 56%, 52%",   /* gold  (02) */
-  bandwidth:        "209, 34%, 64%",  /* blue  (03) */
+  recoup:           "158, 42%, 50%",  /* green (01) */
+  bandwidth:        "209, 34%, 64%",  /* blue  (02) */
+  "neuro-genesis":  "188, 45%, 52%",  /* cyan  (03) */
   synthrescue:      "44, 60%, 56%",   /* gold  (04) */
   ludex:            "214, 30%, 62%",  /* blue  (05) */
 };
