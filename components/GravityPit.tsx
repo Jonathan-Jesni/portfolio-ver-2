@@ -438,12 +438,16 @@ export default function GravityPit({ pills }: GravityPitProps) {
     };
   }, [pills, reducedMotion]);
 
+  /* No data-lenis-prevent on the pit. It has nothing of its own to
+     scroll, and the attribute (plus the overscroll-behavior: contain
+     Lenis attaches to it) swallowed the wheel, trapping the page
+     whenever the cursor was over the pills. Matter's own wheel
+     listeners are already stripped in activatePhysics. */
   return (
     <div
       ref={containerRef}
       className={`gravity-pit${physicsActive ? " physics-active" : ""}`}
       id="gravity-pit"
-      data-lenis-prevent
       role="region"
       aria-label="Interactive skills playground, drag to activate physics"
     >
