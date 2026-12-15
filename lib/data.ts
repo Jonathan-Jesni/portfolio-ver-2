@@ -226,12 +226,12 @@ export const SECONDARY_PROJECTS = PROJECTS.slice(3);
 export const BUILDING = [
   {
     id: "building-observability",
-    status: "Active",
-    title: "Agent Observability & RAG Tooling",
+    status: "Exploring",
+    title: "RAG & Agent Observability",
     description:
-      "Instrumenting BandWidth's multi-agent runs - trace capture, handoff timelines, and RAG pipeline tooling.",
-    tags: ["Agentic AI", "RAG", "LLMOps"],
-    steps: ["RESEARCH", "PROTOTYPE", "EVALUATE", "REFINE", "DEPLOY"],
+      "Learning how to trace what AI agents do at each step, and how to check that RAG answers come from the right sources. Exploring the tools and trying the ideas in small experiments.",
+    tags: ["RAG", "AI Agents", "LLM Evaluation"],
+    steps: ["READ", "TRY", "MEASURE", "COMPARE", "REFINE"],
   },
   {
     id: "building-roboflow",
