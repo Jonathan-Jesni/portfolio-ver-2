@@ -92,3 +92,9 @@ tests/e2e/      Playwright end-to-end tests
 Deploys as a standard Next.js app on [Vercel](https://vercel.com/new). Set
 `NEXT_PUBLIC_SITE_URL` in the project's environment variables so canonical/OG/sitemap URLs
 resolve to your domain.
+
+## License
+
+© 2026 Jonathan Jesni. All rights reserved. You're welcome to read the code and learn from it, but
+this isn't a template: please don't republish the site, its design or its content as your own
+without written permission. See [LICENSE](LICENSE).
