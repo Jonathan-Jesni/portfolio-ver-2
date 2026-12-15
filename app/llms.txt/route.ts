@@ -1,6 +1,6 @@
 import { PROJECTS, BUILDING } from "@/lib/data";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jonathanjesni.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jonathanjesni.com";
 
 // First sentence of a description field, used as a tight one-line gist.
 function firstSentence(text: string): string {
@@ -68,7 +68,7 @@ ${buildBuildingSection()}
 - Site: ${SITE_URL}
 - GitHub: https://github.com/Jonathan-Jesni
 - LinkedIn: https://www.linkedin.com/in/jonathan-jesni/
-- Resume: ${SITE_URL}/assets/Jonathan_Resume.pdf
+- Resume: ${SITE_URL}/assets/Jonathan_Jesni_Resume.pdf
 `;
 }
 
