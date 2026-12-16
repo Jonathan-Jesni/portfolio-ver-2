@@ -2270,6 +2270,14 @@ select:focus-visible,
   color: var(--ink-2);
 }
 
+/* Phones: the longest line is wider than the box, so shrink it and let it wrap */
+@media (max-width: 480px) {
+  .term-output {
+    font-size: 11px;
+    white-space: pre-wrap;
+  }
+}
+
 .term-key {
   color: #D8BC87;
 }
